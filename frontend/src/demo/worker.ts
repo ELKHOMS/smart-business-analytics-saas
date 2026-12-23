@@ -24,7 +24,15 @@ async function boot() {
   pyodide = await loadPyodide({ indexURL: PYODIDE_URL });
   const manifest = await (await fetch(`${root}manifest.json`)).json() as { wheels: string[] };
   status("Loading pandas, statsmodels and FastAPI…");
-  await pyodide.loadPackage([...PACKAGES, ...manifest.wheels.map((w) => `${root}wheels/${w}`)], { messageCallback: () => {} });
+  const errors: string[] = [];
+  await pyodide.loadPackage(PACKAGES, { messageCallback: () => {}, errorCallback: (m: string) => errors.push(m) });
+  if (errors.length) throw new Error(errors.join("; "));
+  // Pure-Python wheels that are not part of the Pyodide distribution: unpack them straight into site-packages.
+  for (const wheel of manifest.wheels) {
+    const res = await fetch(`${root}wheels/${wheel}`);
+    if (!res.ok) throw new Error(`${wheel}: HTTP ${res.status}`);
+    pyodide.unpackArchive(new Uint8Array(await res.arrayBuffer()), "wheel");
+  }
   status("Loading the demo database…");
   const [db, app, bridge] = await Promise.all(["saas.db", "app.zip", "bridge.py"].map(async (f) => {
     const res = await fetch(`${root}${f}`);
