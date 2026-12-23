@@ -1,0 +1,7 @@
+# Pure-Python wheels the backend needs that the Pyodide distribution does not ship.
+# They are copied into the static site (py/wheels/) by build.sh.
+pyjwt==2.15.1
+email-validator==2.4.0
+python-multipart==0.0.37
+openpyxl==3.1.5
+et_xmlfile==2.0.0

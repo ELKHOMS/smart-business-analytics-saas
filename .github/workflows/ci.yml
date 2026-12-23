@@ -22,6 +22,9 @@ jobs:
       - name: Tests on PostgreSQL
         run: pytest
         env: { DATABASE_URL: "postgresql+psycopg://postgres:ci-only-password@localhost:5432/saas_test" }
+      - name: Browser-demo bridge (same ASGI dispatch as the Web Worker)
+        working-directory: .
+        run: python -m pytest browser-demo -q
 
   frontend:
     runs-on: ubuntu-latest
@@ -42,6 +45,10 @@ jobs:
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
+      - name: Build the browser demo bundle
+        run: npx vite build --outDir /tmp/browser-demo
+        working-directory: frontend
+        env: { VITE_BROWSER_DEMO: "1" }
       - run: npm test
         working-directory: frontend
         env: { API_URL: "http://127.0.0.1:8765" }

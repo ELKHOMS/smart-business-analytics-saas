@@ -179,6 +179,12 @@ Download the template from the Data page. One row per order line:
 
 Invalid rows are rejected with the row number and the reason; valid rows are imported. Orders that already exist are skipped, so the same file can be uploaded twice safely.
 
+## Live demo in the browser (no server)
+
+`browser-demo/` builds a static version of the app in which the same FastAPI backend runs
+inside your browser with Pyodide (Python on WebAssembly), so it can be hosted for free on any
+static host. See [browser-demo/README.md](browser-demo/README.md).
+
 ## Deploy (one container)
 
 The `Dockerfile` builds the React app and serves it from FastAPI, so the API and the dashboard share one URL:

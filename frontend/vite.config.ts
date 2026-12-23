@@ -6,4 +6,6 @@ export default defineConfig({
   plugins: [react()],
   server: { port: 5173, proxy: { "/api": "http://localhost:8000" } },
   build: { chunkSizeWarningLimit: 600 },
+  // The browser-demo worker (src/demo) is a module worker: it imports Pyodide at runtime.
+  worker: { format: "es" },
 });
