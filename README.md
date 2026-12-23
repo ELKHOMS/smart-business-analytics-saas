@@ -179,6 +179,17 @@ Download the template from the Data page. One row per order line:
 
 Invalid rows are rejected with the row number and the reason; valid rows are imported. Orders that already exist are skipped, so the same file can be uploaded twice safely.
 
+## Deploy (one container)
+
+The `Dockerfile` builds the React app and serves it from FastAPI, so the API and the dashboard share one URL:
+
+```bash
+docker build -t saas-analytics .
+docker run -p 8000:8000 -e SECRET_KEY=change-me saas-analytics   # open http://localhost:8000
+```
+
+`render.yaml` deploys the same container to [Render](https://render.com)'s free plan (New > Blueprint, pick this repository). The free plan sleeps after about 15 minutes without visits and its disk is temporary, so the SQLite database and the synthetic demo company are recreated on every restart. For a persistent deployment set `DATABASE_URL` to a PostgreSQL database.
+
 ## Tests
 
 ```bash

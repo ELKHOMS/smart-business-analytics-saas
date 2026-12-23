@@ -1,0 +1,16 @@
+# Render Blueprint: a free web service running the Dockerfile (API + React app on one URL).
+# The free plan sleeps after ~15 minutes without visits (the first visit then takes about a minute)
+# and its disk is temporary: the SQLite database and the demo company are recreated on every restart.
+services:
+  - type: web
+    name: smart-business-analytics
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SEED_DEMO
+        value: "1"
+      - key: CORS_ORIGINS
+        value: ""
