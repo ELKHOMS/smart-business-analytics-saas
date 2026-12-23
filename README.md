@@ -2,6 +2,8 @@
 
 A multi-company (multi-tenant) analytics web app for small businesses. A company signs up, imports its sales file, and gets a dashboard with KPIs, a monthly profit and loss statement, product and customer analysis, a 6-month revenue forecast, and plain-language recommendations. Teams have roles (admin, analyst, viewer), every company's data is isolated, and important actions are recorded in an audit log.
 
+**Live demo:** https://elkhoms-business-analytics.pages.dev (runs the real backend in your browser; the first load takes 20 to 40 seconds; sign in with the Admin demo button)
+
 **Stack:** FastAPI · SQLAlchemy 2 · PostgreSQL or SQLite · pandas · statsmodels · JWT auth · React 19 + TypeScript + Vite · Recharts
 
 ![CI](https://github.com/ELKHOMS/smart-business-analytics-saas/actions/workflows/ci.yml/badge.svg)

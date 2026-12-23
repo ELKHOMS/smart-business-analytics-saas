@@ -31,5 +31,5 @@ reload; the first load takes 10–30 seconds depending on the connection.
 python -m pytest browser-demo -q            # the bridge, run under CPython
 ```
 
-Hosting: the built `dist` folder is published on the `browser-demo-site` branch and served
-by Cloudflare Pages (free plan) with no build step.
+Hosting: live at https://elkhoms-business-analytics.pages.dev (Cloudflare Pages, free plan,
+Direct Upload of `dist`). The same build is kept on the `browser-demo-site` branch.
